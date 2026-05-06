@@ -1,26 +1,129 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --locker: #8B6BB1;
+  --locker-deep: #6B4F8A;
+  --locker-light: #B89FD4;
+  --locker-pale: #E8D5F5;
+  --paper: #FDF6F0;
+  --paper-lined: #EDE8FF;
+  --ink-black: #1A1A2E;
+  --hot-pink: #FF4F8B;
+  --pink-soft: #FFB3D1;
+  --washi-purple: #C4A8E0;
+  --washi-pink: #F4A7C0;
+  --silver: #C0C0C0;
+  --cream: #FEFEFE;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-locker: var(--locker);
+  --color-locker-deep: var(--locker-deep);
+  --color-locker-light: var(--locker-light);
+  --color-locker-pale: var(--locker-pale);
+  --color-paper: var(--paper);
+  --color-paper-lined: var(--paper-lined);
+  --color-ink-black: var(--ink-black);
+  --color-hot-pink: var(--hot-pink);
+  --color-pink-soft: var(--pink-soft);
+  --color-washi-purple: var(--washi-purple);
+  --color-washi-pink: var(--washi-pink);
+  --color-silver: var(--silver);
+  --color-cream: var(--cream);
+  --font-display: var(--font-display);
+  --font-handwritten: var(--font-handwritten);
+  --font-body: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--locker);
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 48px, rgba(0, 0, 0, 0.06) 48px, rgba(0, 0, 0, 0.06) 50px),
+    repeating-linear-gradient(0deg, transparent 0px, transparent 80px, rgba(0, 0, 0, 0.04) 80px, rgba(0, 0, 0, 0.04) 82px);
+  color: var(--ink-black);
+  font-family: var(--font-body), sans-serif;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: rgba(255, 79, 139, 0.3);
+  color: var(--ink-black);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--locker-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--hot-pink);
+  border-radius: 999px;
+}
+
+.font-display {
+  font-family: var(--font-display), cursive;
+}
+
+.font-handwritten {
+  font-family: var(--font-handwritten), cursive;
+}
+
+.font-body {
+  font-family: var(--font-body), sans-serif;
+}
+
+.locker-texture {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 48px, rgba(0, 0, 0, 0.06) 48px, rgba(0, 0, 0, 0.06) 50px),
+    repeating-linear-gradient(0deg, transparent 0px, transparent 80px, rgba(0, 0, 0, 0.04) 80px, rgba(0, 0, 0, 0.04) 82px);
+}
+
+.heart-pattern {
+  background-image:
+    radial-gradient(circle at 20px 20px, rgba(255, 79, 139, 0.08) 0 3px, transparent 4px),
+    radial-gradient(circle at 44px 46px, rgba(255, 179, 209, 0.14) 0 2px, transparent 3px);
+  background-size: 64px 64px;
+}
+
+@keyframes shine {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
