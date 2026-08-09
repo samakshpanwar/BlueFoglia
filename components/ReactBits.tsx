@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 
 function pseudoRandom(seed: number) {
   const x = Math.sin(seed * 999) * 10000;
-  return x - Math.floor(x);
+  return Number((x - Math.floor(x)).toFixed(8));
 }
 
 export function BlobCursor({ color = "#FF4F8B", size = 30 }: { color?: string; size?: number }) {
@@ -119,7 +119,15 @@ export function PixelCard({ children, className = "" }: { children: ReactNode; c
   return <div className={`relative transition-transform duration-300 hover:-translate-y-1 before:absolute before:inset-0 before:translate-x-1 before:translate-y-1 before:bg-ink-black/15 ${className}`}><div className="relative">{children}</div></div>;
 }
 
-export function MagneticButton({ children, className = "", onClick }: { children: ReactNode; className?: string; onClick?: () => void }) {
+type MagneticButtonProps = {
+  children: ReactNode;
+  className?: string;
+  disabled?: boolean;
+  onClick?: () => void;
+  type?: "button" | "submit" | "reset";
+};
+
+export function MagneticButton({ children, className = "", disabled, onClick, type = "button" }: MagneticButtonProps) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const springX = useSpring(x, { stiffness: 180, damping: 15 });
@@ -128,7 +136,8 @@ export function MagneticButton({ children, className = "", onClick }: { children
 
   return (
     <motion.button
-      type="button"
+      type={type}
+      disabled={disabled}
       onClick={onClick}
       className={className}
       style={{ x: springX, y: springY, rotate, willChange: "transform" }}

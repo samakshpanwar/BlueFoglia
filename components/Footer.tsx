@@ -19,11 +19,9 @@ export default function Footer() {
       </div>
       <p className="mt-2 font-handwritten text-lg italic text-paper/50">New Delhi, India · Est. 2025</p>
       <div className="mt-6 flex justify-center gap-3 font-body text-xs text-hot-pink/70">
-        {["Instagram", "Twitter", "WhatsApp"].map((link) => (
-          <a key={link} href="#" className="transition hover:text-hot-pink">
-            {link}
-          </a>
-        ))}
+        <a href="https://www.instagram.com/bluefoglia?igsh=aDdqdGVtdDc5cWRz&utm_source=qr" target="_blank" rel="noreferrer" className="transition hover:text-hot-pink">
+          Instagram
+        </a>
       </div>
       <p className="mt-6 font-body text-[11px] text-paper/20">© 2025 Blue Foglia Publishing. All rights reserved.</p>
     </footer>

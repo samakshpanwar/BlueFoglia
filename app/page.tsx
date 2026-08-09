@@ -7,7 +7,7 @@ import { LockerVent, Paperclip, SquiggleDivider, StarDoodle } from "@/components
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import NotebookPaper from "@/components/NotebookPaper";
-import { Ballpit, BlurText, MagneticButton, PixelCard, RotatingText, ShinyText, SplitText, StarBorder } from "@/components/ReactBits";
+import { Ballpit, BlurText, MagneticButton, PixelCard, RotatingText, SplitText, StarBorder } from "@/components/ReactBits";
 import WaitlistForm from "@/components/WaitlistForm";
 import WashiTape from "@/components/WashiTape";
 
@@ -65,7 +65,7 @@ export default function Home() {
           <motion.div className="mt-9" variants={fadeUp} initial="hidden" animate="show" transition={{ delay: 2 }}>
             <StarBorder className="rounded-full">
               <MagneticButton onClick={() => document.getElementById("waitlist")?.scrollIntoView({ behavior: "smooth" })} className="min-h-12 rounded-full bg-hot-pink px-10 py-4 font-display text-lg text-paper shadow-[0_8px_30px_rgba(255,79,139,.4)] transition hover:scale-105">
-                <ShinyText>Notify Me First 💌</ShinyText>
+                <span>Notify Me First 💌</span>
               </MagneticButton>
             </StarBorder>
           </motion.div>

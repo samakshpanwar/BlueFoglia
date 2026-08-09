@@ -37,6 +37,15 @@ export function StarDoodle({ className = "", color = "currentColor", size = 42, 
   );
 }
 
+export function LeafDoodle({ className = "", color = "var(--washi-purple)", size = 56, style }: DoodleProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 56 56" fill="none" className={className} style={style} aria-hidden>
+      <path d="M42 11c-17 1-28 9-31 24-1 7 2 12 8 14 15 4 29-14 23-38Z" stroke={color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M19 38c7-8 13-13 21-18M27 31c-1 4-1 8 1 12" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function DiamondRingDoodle({ className = "", size = 84, style }: DoodleProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 84 84" fill="none" className={className} style={style} aria-hidden>
